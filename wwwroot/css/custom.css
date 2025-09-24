@@ -1,0 +1,34 @@
+ 
+.custom-nav {
+    background-color: #ff6f91; 
+    padding: 0.8rem 1rem;
+}
+
+ 
+.custom-nav .navbar-brand {
+    color: white;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.custom-nav .navbar-brand:hover {
+    color: #ffe3e6; 
+}
+ 
+.custom-nav .nav-link {
+    color: white;
+    font-weight: 500;
+    transition: color 0.3s, background-color 0.3s;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+}
+ 
+.custom-nav .nav-link:hover {
+    color: #ff6f91;  
+    background-color: #ffe3e6;  
+}
+ 
+.custom-nav .nav-link.active {
+    background-color: #ff3f61;  
+    color: white;
+}

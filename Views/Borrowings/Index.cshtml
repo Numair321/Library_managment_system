@@ -1,0 +1,40 @@
+@model IEnumerable<LibraryManagement.Models.BorrowingDetails>
+@{
+    ViewData["Title"] = "Borrowings";
+}
+<h2>Borrowings</h2>
+
+<p>
+    <a class="btn btn-primary" asp-action="Borrow">Borrow a Book</a>
+</p>
+
+@if(TempData["Error"] != null) {
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<table class="table">
+    <thead>
+        <tr><th>Book</th><th>Member</th><th>Borrowed On</th><th>Returned On</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+    @foreach(var item in Model)
+    {
+        <tr>
+            <td>@item.BookTitle</td>
+            <td>@item.MemberName (@item.Borrowing.MemberId)</td>
+            <td>@item.Borrowing.BorrowDate.ToLocalTime().ToString("g")</td>
+            <td>@(item.Borrowing.ReturnDate?.ToLocalTime().ToString("g") ?? "-")</td>
+            <td>
+                @if(item.Borrowing.ReturnDate == null)
+                {
+                    <form method="post" asp-action="Return" style="display:inline">
+                        <input type="hidden" name="memberId" value="@item.Borrowing.MemberId" />
+                        <input type="hidden" name="bookId" value="@item.Borrowing.BookId" />
+                        <button class="btn btn-sm btn-warning" type="submit">Return</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Borrow Book";
+}
+<h2>Borrow Book</h2>
+
+<form asp-action="Borrow" method="post">
+    <div asp-validation-summary="All"></div>
+
+    <div class="mb-3">
+        <label class="form-label">Member</label>
+        <select name="memberId" class="form-select" asp-items="ViewBag.Members">
+            <option value="">-- select member --</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Book</label>
+        <select name="bookId" class="form-select" asp-items="ViewBag.Books">
+            <option value="">-- select book --</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Borrow</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>

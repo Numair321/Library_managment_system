@@ -1,0 +1,29 @@
+@model LibraryManagement.Models.Member
+@{
+    ViewData["Title"] = "Register Member";
+}
+<h2>Register Member</h2>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="All"></div>
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <small class="form-text text-muted">Leave MemberId blank to auto-generate.</small>
+        <label asp-for="MemberId" class="form-label"></label>
+        <input asp-for="MemberId" class="form-control" />
+        <span asp-validation-for="MemberId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Register</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
